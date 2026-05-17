@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #0d0d1a, #000);
+  color: white;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+/* LOGIN SCREEN */
+#login {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+#login input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+  text-align: center;
+}
+
+#login button {
+  margin-top: 10px;
+  padding: 10px 18px;
+  background: #ff4da6;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* MAIN */
+.container {
+  display: none;
+  padding: 40px 20px;
+}
+
+/* TITLE */
+h1 {
+  font-size: 45px;
+  color: #ff4da6;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.07);
+  padding: 20px;
+  margin: 20px auto;
+  width: 85%;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+/* TYPEWRITER */
+#type {
+  font-size: 18px;
+  min-height: 50px;
+  white-space: pre-wrap;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  color: #ff4da6;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(100vh); opacity:1;}
+  100% {transform: translateY(-10vh); opacity:0;}
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: red;
+  top: 0;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  to {transform: translateY(100vh) rotate(360deg);}
+}
+
+/* BUTTON */
+button {
+  padding: 12px 18px;
+  background: #ff4da6;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>🔐 Enter Name to Unlock</h2>
+  <input id="name" placeholder="Her name...">
+  <button onclick="check()">Open Surprise</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <h1>Happy Birthday 🎂</h1>
+
+  <div class="card">
+    <h2>💌 Message</h2>
+    <div id="type"></div>
+  </div>
+
+  <div class="card">
+    <h2>📜 Love Letter</h2>
+    <p>
+      Some people come into life and make everything better without trying.
+      You are one of them. ✨
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🎁 Final Surprise</h2>
+    <button onclick="confetti()">Click for magic 🎉</button>
+  </div>
+
+  <!-- MUSIC (Spotify embed optional) -->
+  <div class="card">
+    <h2>🎵 Music</h2>
+    <p>Put her favorite song here 🎶</p>
+  </div>
+
+</div>
+
+<script>
+
+/* NAME UNLOCK */
+function check() {
+  let name = document.getElementById("name").value.toLowerCase();
+  if(name.length > 0) {
+    document.getElementById("login").style.display = "none";
+    document.querySelector(".container").style.display = "block";
+    startTyping();
+    hearts();
+  }
+}
+
+/* TYPEWRITER */
+let text = "Happy Birthday 💖\nI hope your day is as special as you are ✨\nYou deserve happiness every single day.";
+let i = 0;
+
+function startTyping() {
+  let el = document.getElementById("type");
+  let interval = setInterval(() => {
+    el.innerHTML += text[i];
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  }, 50);
+}
+
+/* HEARTS */
+function hearts() {
+  setInterval(() => {
+    let h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }, 200);
+}
+
+/* CONFETTI */
+function confetti() {
+  for(let i=0;i<100;i++){
+    let c = document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = ["#ff4da6","#fff","#ffcc00","#00ffff"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+</script>
+
+</body>
+</html>
